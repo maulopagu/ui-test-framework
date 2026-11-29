@@ -31,3 +31,14 @@ def logged_in_page(login_page, users):
     inventory = InventoryPage(login_page.page)
     expect(inventory.container).to_be_visible()
     return inventory
+
+
+@pytest.fixture
+def cart_with_items(logged_in_page, users):
+    items = users["products"]["cart_items"]
+    for item in items:
+        logged_in_page.add_to_cart(item)
+    expect(logged_in_page.cart_badge).to_have_text(str(len(items)))
+    cart = logged_in_page.open_cart()
+    expect(cart.items).to_have_count(len(items))
+    return cart

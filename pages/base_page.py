@@ -1,4 +1,15 @@
+import re
+from decimal import Decimal
+
 from playwright.sync_api import Page
+
+
+def money(text: str) -> Decimal:
+    """'$29.99' or 'Item total: $29.99' -> Decimal('29.99')."""
+    match = re.search(r"\$(\d+\.\d{2})", text)
+    if not match:
+        raise ValueError(f"no price in {text!r}")
+    return Decimal(match.group(1))
 
 
 class BasePage:

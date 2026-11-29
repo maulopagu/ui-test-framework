@@ -1,4 +1,6 @@
-from pages.base_page import BasePage
+from decimal import Decimal
+
+from pages.base_page import BasePage, money
 from pages.inventory_page import _slug
 
 
@@ -17,8 +19,8 @@ class CartPage(BasePage):
     def names(self) -> list[str]:
         return self.item_names.all_inner_texts()
 
-    def prices(self) -> list[float]:
-        return [float(text.lstrip("$")) for text in self.item_prices.all_inner_texts()]
+    def prices(self) -> list[Decimal]:
+        return [money(text) for text in self.item_prices.all_inner_texts()]
 
     def remove(self, product_name: str):
         self.page.get_by_test_id(f"remove-{_slug(product_name)}").click()

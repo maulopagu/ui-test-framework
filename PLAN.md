@@ -39,7 +39,7 @@ These fill gaps in the brief. Confirm or change them before Step 2.
 
 Function scope means each test starts with a fresh browser context: no shared cart or session between tests.
 
-### Tests (14 cases)
+### Tests (16 cases)
 
 | File | Cases | Markers |
 |---|---|---|
@@ -93,7 +93,7 @@ Each step ends with something you can run. Commit after each one.
 - **Item names in tests:** product names and prices are fixed on the site today. Keep the two items used by `cart_with_items` in one place (a `products` section in `users.json`) so a site change means one edit
 - **Tax rate:** the site charges 8%. Compute the expected total from the item prices on the page and assert tax and total to the cent, rather than hard-coding a final number
 - **Badge at zero:** the cart badge is removed from the page, not set to "0". `badge_count()` should return 0 when the element is absent, and the test should use `expect(...).to_have_count(0)` rather than a text check
-- **Login speed:** every test logs in through the UI. With 14 tests that is fine. If the suite grows, set the `session-username` cookie in the fixture instead, and keep one real UI login test
+- **Login speed:** every test logs in through the UI. With 16 tests that is fine. If the suite grows, set the `session-username` cookie in the fixture instead, and keep one real UI login test
 - **OneDrive:** this folder syncs, which can slow or lock `.venv`, `.git` and `test-results/`. If that happens, move the project outside OneDrive. Add `test-results/` to `.gitignore`
 
 ## Done when

@@ -1,4 +1,6 @@
-from pages.base_page import BasePage
+from decimal import Decimal
+
+from pages.base_page import BasePage, money
 
 
 def _slug(product_name: str) -> str:
@@ -29,8 +31,8 @@ class InventoryPage(BasePage):
     def names(self) -> list[str]:
         return self.item_names.all_inner_texts()
 
-    def prices(self) -> list[float]:
-        return [float(text.lstrip("$")) for text in self.item_prices.all_inner_texts()]
+    def prices(self) -> list[Decimal]:
+        return [money(text) for text in self.item_prices.all_inner_texts()]
 
     def add_button(self, product_name: str):
         return self.page.get_by_test_id(f"add-to-cart-{_slug(product_name)}")
