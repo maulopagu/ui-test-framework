@@ -1,12 +1,16 @@
 import re
 from decimal import ROUND_HALF_UP, Decimal
 
+import pytest
 from playwright.sync_api import expect
+
+pytestmark = pytest.mark.regression
 
 TAX_RATE = Decimal("0.08")
 CENT = Decimal("0.01")
 
 
+@pytest.mark.smoke
 def test_complete_order(cart_with_items, users):
     details = users["checkout"]
     checkout = cart_with_items.checkout()

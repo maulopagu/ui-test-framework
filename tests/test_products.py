@@ -1,6 +1,8 @@
 import pytest
 from playwright.sync_api import expect
 
+pytestmark = pytest.mark.regression
+
 # (sort value, label shown after sorting, what to read off the page, reverse?)
 SORTS = [
     ("az", "Name (A to Z)", "names", False),

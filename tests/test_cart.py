@@ -1,6 +1,10 @@
+import pytest
 from playwright.sync_api import expect
 
+pytestmark = pytest.mark.regression
 
+
+@pytest.mark.smoke
 def test_add_item_to_cart(logged_in_page, users):
     item = users["products"]["cart_items"][0]
     logged_in_page.add_to_cart(item)

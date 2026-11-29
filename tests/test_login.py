@@ -3,7 +3,10 @@ import re
 import pytest
 from playwright.sync_api import expect
 
+pytestmark = pytest.mark.regression
 
+
+@pytest.mark.smoke
 def test_login_success(login_page, users):
     login_page.login(users["users"]["standard"], users["password"])
     expect(login_page.page).to_have_url(re.compile(r"/inventory\.html$"))
