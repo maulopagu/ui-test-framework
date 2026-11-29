@@ -20,8 +20,6 @@ class InventoryPage(BasePage):
         self.active_sort = page.get_by_test_id("active-option")
         self.item_names = page.get_by_test_id("inventory-item-name")
         self.item_prices = page.get_by_test_id("inventory-item-price")
-        self.cart_link = page.get_by_test_id("shopping-cart-link")
-        self.cart_badge = page.get_by_test_id("shopping-cart-badge")
 
     def sort_by(self, order: str):
         if order not in self.SORTS:
@@ -45,6 +43,3 @@ class InventoryPage(BasePage):
 
     def remove_from_cart(self, product_name: str):
         self.remove_button(product_name).click()
-
-    def open_cart(self):
-        self.cart_link.click()
