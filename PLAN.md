@@ -98,8 +98,8 @@ Each step ends with something you can run. Commit after each one.
 
 ## Done when
 
-- [ ] Locators live in page objects, not in tests
-- [ ] No fixed sleeps (`grep -rnE "sleep|wait_for_timeout" tests pages` finds nothing)
-- [ ] Tests pass three times in a row, locally and in CI
-- [ ] Failed runs upload a trace as a CI artifact
-- [ ] README has setup steps and a passing status badge
+- [x] Locators live in page objects, not in tests
+- [x] No fixed sleeps (`grep -rnE "sleep|wait_for_timeout" tests pages` finds nothing)
+- [ ] Tests pass three times in a row, locally and in CI (local: done, 48/48 with `--count=3`; CI: waiting on first push)
+- [ ] Failed runs upload a trace as a CI artifact (workflow written; locally a failure leaves `trace.zip`; CI: waiting on first push)
+- [ ] README has setup steps and a passing status badge (setup verified on a fresh clone; badge goes live after first push)
