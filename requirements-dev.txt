@@ -1,0 +1,2 @@
+-r requirements.txt
+pytest-repeat>=0.9,<1
